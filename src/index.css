@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* MIRA Design System - Deep Indigo & Cyan */
+    --background: 225 25% 97%;
+    --foreground: 225 50% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 50% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 50% 10%;
+
+    --primary: 235 60% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 225 20% 92%;
+    --secondary-foreground: 225 50% 15%;
+
+    --muted: 225 15% 94%;
+    --muted-foreground: 225 15% 45%;
+
+    --accent: 180 65% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 20% 88%;
+    --input: 225 20% 90%;
+    --ring: 235 60% 25%;
+
+    --radius: 0.75rem;
+
+    /* Custom MIRA tokens */
+    --mira-indigo: 235 60% 25%;
+    --mira-indigo-light: 235 45% 35%;
+    --mira-cyan: 180 65% 45%;
+    --mira-cyan-light: 180 55% 55%;
+    --mira-gradient-start: 235 60% 20%;
+    --mira-gradient-end: 235 50% 35%;
+    --mira-glow: 180 65% 45%;
+    
+    /* Message colors */
+    --user-bubble: 235 60% 25%;
+    --user-bubble-foreground: 0 0% 100%;
+    --ai-bubble: 0 0% 100%;
+    --ai-bubble-foreground: 225 50% 10%;
+    
+    /* Source pill */
+    --source-pill: 180 45% 92%;
+    --source-pill-foreground: 180 65% 30%;
+    
+    /* Reasoning */
+    --reasoning-bg: 225 30% 96%;
+    --reasoning-border: 180 40% 80%;
+  }
+
+  .dark {
+    --background: 225 35% 8%;
+    --foreground: 225 15% 95%;
+
+    --card: 225 30% 12%;
+    --card-foreground: 225 15% 95%;
+
+    --popover: 225 30% 12%;
+    --popover-foreground: 225 15% 95%;
+
+    --primary: 180 65% 50%;
+    --primary-foreground: 225 50% 8%;
+
+    --secondary: 225 25% 18%;
+    --secondary-foreground: 225 15% 90%;
+
+    --muted: 225 25% 15%;
+    --muted-foreground: 225 15% 60%;
+
+    --accent: 180 65% 45%;
+    --accent-foreground: 225 50% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 25% 20%;
+    --input: 225 25% 18%;
+    --ring: 180 65% 50%;
+
+    --mira-indigo: 235 45% 45%;
+    --mira-indigo-light: 235 40% 55%;
+    --mira-cyan: 180 65% 50%;
+    --mira-cyan-light: 180 55% 60%;
+    --mira-gradient-start: 225 35% 10%;
+    --mira-gradient-end: 225 30% 18%;
+    
+    --user-bubble: 180 65% 45%;
+    --user-bubble-foreground: 225 50% 8%;
+    --ai-bubble: 225 30% 14%;
+    --ai-bubble-foreground: 225 15% 95%;
+    
+    --source-pill: 180 40% 20%;
+    --source-pill-foreground: 180 55% 70%;
+    
+    --reasoning-bg: 225 30% 10%;
+    --reasoning-border: 180 40% 30%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .mira-gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--mira-gradient-start)) 0%,
+      hsl(var(--mira-gradient-end)) 100%
+    );
+  }
+
+  .mira-glow {
+    box-shadow: 0 0 40px -10px hsl(var(--mira-glow) / 0.3);
+  }
+
+  .mira-card {
+    @apply bg-card rounded-2xl border border-border shadow-lg;
+    box-shadow: 
+      0 4px 6px -1px hsl(var(--mira-indigo) / 0.05),
+      0 2px 4px -2px hsl(var(--mira-indigo) / 0.05);
+  }
+
+  .mira-input {
+    @apply bg-background border-2 border-border rounded-2xl transition-all duration-300;
+  }
+
+  .mira-input:focus-within {
+    @apply border-accent;
+    box-shadow: 0 0 0 4px hsl(var(--mira-cyan) / 0.15);
+  }
+
+  .source-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200;
+    background: hsl(var(--source-pill));
+    color: hsl(var(--source-pill-foreground));
+  }
+
+  .source-pill:hover {
+    @apply scale-105;
+    box-shadow: 0 4px 12px hsl(var(--mira-cyan) / 0.2);
+  }
+
+  .reasoning-box {
+    background: hsl(var(--reasoning-bg));
+    border-left: 3px solid hsl(var(--reasoning-border));
+    @apply rounded-lg p-4;
+  }
+
+  .keyword-highlight {
+    @apply font-semibold;
+    color: hsl(var(--mira-cyan));
+    background: hsl(var(--mira-cyan) / 0.1);
+    @apply px-1 rounded;
+  }
+}
+
+@layer utilities {
+  .animate-message-in {
+    animation: messageIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-thinking {
+    animation: thinking 1.5s ease-in-out infinite;
+  }
+
+  .animate-success {
+    animation: success 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes messageIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes thinking {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes success {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--mira-indigo) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--mira-indigo) / 0.5);
+}
