@@ -1,108 +1,56 @@
-# MIRA-CORA - Self-Challenging Multilingual RAG Assistant
+# MIRA-CORA — Self-Challenging Multilingual RAG Assistant
 
-## Project info
+An AI assistant that doesn't just answer — it questions its own answers before giving them to you, with retrieval-augmented, evidence-backed responses in the user's own language.
 
-**URL**: http://localhost:8080/
+## What It Does
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes.
-
-## Getting Started
-
-### Prerequisites
-- Node.js (v18+ recommended)
-- Python 3.11+
-- OpenAI API key
-
-### Installation
-
-1. **Install Backend Dependencies**
-   ```bash
-   cd backend
-   pip install -r requirements.txt
-   ```
-
-2. **Install Frontend Dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start Backend Server**
-   ```bash
-   cd backend
-   python main.py
-   ```
-
-4. **Start Frontend Server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open Application**
-   ```
-   http://localhost:8080/
-   ```
+Most RAG assistants retrieve, generate, and stop. MIRA-CORA adds a self-challenging step: it critiques its own draft answer against the retrieved evidence before responding, which reduces confident-but-wrong answers and surfaces a confidence score alongside each response.
 
 ## Features
 
-- **Self-Challenging AI**: MIRA-CORA actively questions its own answers
-- **Multilingual Support**: Responds in the user's language
-- **RAG Integration**: Evidence-aware responses with confidence scoring
-- **Real-time Chat**: Fast, responsive interface
-- **Error Handling**: Graceful fallbacks and user feedback
+- **Self-Challenging AI** — actively questions and re-checks its own answers against retrieved evidence
+- **Multilingual Support** — responds in whichever language the user writes in
+- **RAG Integration** — evidence-aware responses with confidence scoring, not just generation
+- **Real-time Chat** — fast, responsive interface
+- **Graceful Error Handling** — clear fallbacks when retrieval or generation fails
 
-## API Endpoints
+## Tech Stack
 
-- `POST /ask` - Main chat endpoint
-- `GET /` - Health check
+**Frontend:** Vite, React, TypeScript, shadcn-ui, Tailwind CSS
+**Backend:** Python, OpenAI API
 
-## Configuration
+## API
 
-Update your OpenAI API key in `backend/main.py`:
-```python
-api_key="your-openai-api-key-here"
+- `POST /ask` — main chat endpoint
+- `GET /` — health check
+
+## Getting Started
+
+**Prerequisites:** Node.js v18+, Python 3.11+, an OpenAI API key
+
+```bash
+# Backend
+cd backend
+pip install -r requirements.txt
+python main.py
+
+# Frontend (in a new terminal)
+npm install
+npm run dev
 ```
 
-## Development
+Add your OpenAI API key in `backend/main.py` before running.
 
-### Running Locally
+App runs at `http://localhost:8080`.
 
-1. **Backend**: `cd backend && python main.py`
-2. **Frontend**: `npm run dev`
-3. **Access**: `http://localhost:8080`
+## Build for Production
 
-### Building for Production
 ```bash
 npm run build
 ```
 
-The build artifacts will be stored in the `dist/` directory.
+Build artifacts are output to `dist/`.
 
 ## License
 
-MIT License - feel free to use this project for personal or commercial purposes.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+MIT — free to use for personal or commercial purposes.
